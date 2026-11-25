@@ -1,0 +1,28 @@
+# Compilacion y dependencias
+target/
+node_modules/
+*.class
+
+# Configuracion local y secretos (nunca se versionan)
+.env
+*.env.local
+monitoreo/secretos/
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/*.tfvars
+infra/terraform/*.tfplan
+infra/terraform/crash.log
+
+# Salidas de pruebas de carga y reportes locales
+rendimiento/resultados/*
+!rendimiento/resultados/.gitkeep
+reportes/
+
+# Editores y sistema
+.mvn/
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store
