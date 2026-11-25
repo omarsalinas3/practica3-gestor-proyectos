@@ -263,12 +263,15 @@ public class GestorController {
 		
 		return mav;
 	}
+	/**
+	 * Lo llama proyecto.js por AJAX y al tener exito recarga la pagina. Antes devolvia la vista "proyecto"
+	 * sin sus datos, la respuesta se cortaba y la interfaz no se actualizaba aunque el comentario se guardara.
+	 */
 	@PostMapping("/saveComentario")
-	public String setSaveComentario(@RequestBody Comentarios comentarios) {
+	public ResponseEntity<Integer> setSaveComentario(@RequestBody Comentarios comentarios) {
 		String urlservicebd = backend + "/addComentario";
-		ResponseEntity<Integer> response = template.postForEntity(urlservicebd, comentarios, Integer.class); 
-		
-		return "proyecto";
+		ResponseEntity<Integer> response = template.postForEntity(urlservicebd, comentarios, Integer.class);
+		return ResponseEntity.status(response.getStatusCode()).body(response.getBody());
 	}
 	
 	

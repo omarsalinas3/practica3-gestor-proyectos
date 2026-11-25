@@ -264,8 +264,10 @@ public class GestorControllerTest {
                   .andExpect(method(HttpMethod.POST))
                   .andRespond(withSuccess("1", MediaType.APPLICATION_JSON));
 
-        String viewName = controller.setSaveComentario(comentario);
-        assertEquals("proyecto", viewName);
+        // La respuesta debe ser 200 con el resultado del backend (la interfaz recarga la pagina al tener exito)
+        ResponseEntity<Integer> respuesta = controller.setSaveComentario(comentario);
+        assertEquals(HttpStatus.OK, respuesta.getStatusCode());
+        assertEquals(1, respuesta.getBody());
     }
 
     @Test
