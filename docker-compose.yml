@@ -71,5 +71,10 @@ services:
       start_period: 15s
     restart: unless-stopped
 
+# Nombre fijo de la red para que el stack de monitoreo (monitoreo/) pueda unirse a ella.
+networks:
+  default:
+    name: gestor-red
+
 volumes:
   dbdata:
