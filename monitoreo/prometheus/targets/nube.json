@@ -1,0 +1,4 @@
+[
+  { "targets": ["gestor-backend-6s3g.onrender.com"], "labels": { "entorno": "nube", "servicio": "backend" } },
+  { "targets": ["gestor-frontend-6rbd.onrender.com"], "labels": { "entorno": "nube", "servicio": "frontend" } }
+]

@@ -1,0 +1,59 @@
+groups:
+  - name: disponibilidad
+    rules:
+      - alert: ServicioCaido
+        expr: up{job=~"gestor-.*"} == 0
+        for: 1m
+        labels: { severidad: critica }
+        annotations:
+          resumen: "El servicio {{ $labels.servicio }} ({{ $labels.entorno }}) no responde"
+          descripcion: "Prometheus no puede leer sus metricas desde hace mas de 1 minuto."
+      - alert: SondaDeDisponibilidadFallida
+        expr: probe_success == 0
+        for: 2m
+        labels: { severidad: critica }
+        annotations:
+          resumen: "La sonda externa falla: {{ $labels.instance }}"
+          descripcion: "La URL no devuelve 200 desde hace mas de 2 minutos."
+
+  - name: calidad_de_servicio
+    rules:
+      - alert: TasaDeErrores5xxAlta
+        expr: |
+          sum by (entorno, servicio) (rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+            / sum by (entorno, servicio) (rate(http_server_requests_seconds_count[5m])) > 0.05
+        for: 2m
+        labels: { severidad: alta }
+        annotations:
+          resumen: "Mas del 5 % de errores 5xx en {{ $labels.servicio }} ({{ $labels.entorno }})"
+      - alert: LatenciaP95Alta
+        expr: |
+          histogram_quantile(0.95, sum by (le, entorno, servicio)
+            (rate(http_server_requests_seconds_bucket{uri!~"/actuator.*"}[5m]))) > 1.5
+        for: 3m
+        labels: { severidad: media }
+        annotations:
+          resumen: "Latencia p95 superior a 1.5 s en {{ $labels.servicio }} ({{ $labels.entorno }})"
+
+  - name: recursos
+    rules:
+      - alert: MemoriaHeapAlta
+        expr: |
+          sum by (entorno, servicio) (jvm_memory_used_bytes{area="heap"})
+            / sum by (entorno, servicio) (jvm_memory_max_bytes{area="heap"} > 0) > 0.85
+        for: 5m
+        labels: { severidad: media }
+        annotations:
+          resumen: "Memoria heap sobre 85 % en {{ $labels.servicio }} ({{ $labels.entorno }})"
+      - alert: CpuAlta
+        expr: process_cpu_usage > 0.8
+        for: 5m
+        labels: { severidad: media }
+        annotations:
+          resumen: "Uso de CPU sobre 80 % en {{ $labels.servicio }} ({{ $labels.entorno }})"
+      - alert: ConexionesDeBaseDeDatosEnEspera
+        expr: hikaricp_connections_pending > 0
+        for: 2m
+        labels: { severidad: alta }
+        annotations:
+          resumen: "Hay peticiones esperando conexion a la base de datos ({{ $labels.entorno }})"

@@ -1,0 +1,54 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alertas.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: [alertmanager:9093]
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: [localhost:9090]
+
+  # Aplicacion levantada en local con Docker Compose
+  - job_name: gestor-local
+    metrics_path: /actuator/prometheus
+    authorization:
+      credentials_file: /etc/secretos/token_local
+    static_configs:
+      - targets: [backend:8081]
+        labels: { entorno: local, servicio: backend }
+      - targets: [frontend:9080]
+        labels: { entorno: local, servicio: frontend }
+
+  # Aplicacion desplegada en la nube (los destinos salen de Terraform: ver targets/nube.json)
+  - job_name: gestor-nube
+    scheme: https
+    metrics_path: /actuator/prometheus
+    scrape_interval: 30s
+    scrape_timeout: 25s
+    authorization:
+      credentials_file: /etc/secretos/token_nube
+    file_sd_configs:
+      - files: [/etc/prometheus/targets/nube.json]
+
+  # Disponibilidad y tiempo de respuesta vistos desde fuera (Blackbox)
+  - job_name: disponibilidad
+    metrics_path: /probe
+    params: { module: [http_2xx] }
+    scrape_interval: 30s
+    scrape_timeout: 25s
+    file_sd_configs:
+      - files: [/etc/prometheus/targets/sondas.json]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115

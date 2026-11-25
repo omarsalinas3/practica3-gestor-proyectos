@@ -1,0 +1,14 @@
+# Las alertas se ven en la interfaz de Alertmanager (http://localhost:9093) y en el tablero de Grafana.
+# Para notificar por correo o chat se agrega aqui un receptor, tomando las credenciales de archivos en secretos/.
+route:
+  receiver: panel
+  group_by: [alertname, entorno]
+  group_wait: 15s
+  group_interval: 1m
+  repeat_interval: 1h
+receivers:
+  - name: panel
+inhibit_rules:
+  - source_matchers: [alertname="ServicioCaido"]
+    target_matchers: [severidad=~"alta|media"]
+    equal: [entorno, servicio]

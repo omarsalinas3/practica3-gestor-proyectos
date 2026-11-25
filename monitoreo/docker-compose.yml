@@ -1,0 +1,81 @@
+# Stack de monitoreo y observabilidad: Prometheus, Alertmanager, Blackbox (disponibilidad),
+# Grafana (tablero) y Loki + Promtail (registros de los contenedores locales).
+#
+#   1. Copia .env.example como .env y define GRAFANA_ADMIN_PASSWORD.
+#   2. Escribe los tokens de metricas en secretos/token_local y secretos/token_nube (ver README.md).
+#   3. Levanta primero la aplicacion (docker compose up -d en la raiz) y luego: docker compose up -d
+#
+# Grafana http://localhost:3000  Prometheus http://localhost:9090  Alertmanager http://localhost:9093
+name: gestor-monitoreo
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-remote-write-receiver   # recibe las metricas de k6
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - ./secretos:/etc/secretos:ro
+      - prometheus-datos:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [default, app]
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    command: [--config.file=/etc/alertmanager/alertmanager.yml]
+    volumes:
+      - ./alertmanager:/etc/alertmanager:ro
+    ports:
+      - "127.0.0.1:9093:9093"
+
+  blackbox:
+    image: prom/blackbox-exporter:v0.25.0
+    command: [--config.file=/etc/blackbox/blackbox.yml]
+    volumes:
+      - ./blackbox:/etc/blackbox:ro
+    networks: [default, app]
+
+  loki:
+    image: grafana/loki:3.2.1
+    command: [-config.file=/etc/loki/loki.yml]
+    volumes:
+      - ./loki:/etc/loki:ro
+      - loki-datos:/loki
+
+  promtail:
+    image: grafana/promtail:3.2.1
+    command: [-config.file=/etc/promtail/promtail.yml]
+    volumes:
+      - ./promtail:/etc/promtail:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on: [loki]
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Define GRAFANA_ADMIN_PASSWORD en monitoreo/.env}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"       # lectura sin iniciar sesion, solo en este equipo
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_DEFAULT_THEME: light
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/tableros/gestor.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/tableros:/var/lib/grafana/tableros:ro
+      - grafana-datos:/var/lib/grafana/datos
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on: [prometheus, loki]
+
+networks:
+  default: {}
+  app:                      # red de la aplicacion (docker-compose.yml de la raiz)
+    name: gestor-red
+    external: true
+
+volumes:
+  prometheus-datos:
+  loki-datos:
+  grafana-datos:
