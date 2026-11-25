@@ -50,7 +50,7 @@ pipeline {
             steps {
                 bat '''
                     if not exist reportes mkdir reportes
-                    docker run --rm -v "%WORKSPACE%":/src -w /src semgrep/semgrep semgrep scan --config=auto --exclude target --exclude node_modules --json --output=reportes/semgrep-frontend.json .
+                    docker run --rm -v "%WORKSPACE%":/src -w /src semgrep/semgrep semgrep scan --config=auto --exclude target --exclude node_modules --exclude docs/evidencias --json --output=reportes/semgrep-frontend.json .
                 '''
             }
             post {

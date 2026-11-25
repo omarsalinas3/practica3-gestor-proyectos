@@ -60,7 +60,7 @@ pipeline {
         stage('Security Scan (SAST) - Semgrep') {
             steps {
                 bat '''
-                    docker run --rm -v "%WORKSPACE%":/src -w /src semgrep/semgrep semgrep scan --config=auto --exclude target --exclude node_modules --json --output=reportes/semgrep-basedatos.json .
+                    docker run --rm -v "%WORKSPACE%":/src -w /src semgrep/semgrep semgrep scan --config=auto --exclude target --exclude node_modules --exclude docs/evidencias --json --output=reportes/semgrep-basedatos.json .
                 '''
             }
             post {

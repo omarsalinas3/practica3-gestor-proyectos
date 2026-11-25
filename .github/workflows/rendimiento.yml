@@ -1,0 +1,48 @@
+# Pruebas de rendimiento controladas contra el entorno propio en la nube (se lanzan a mano).
+name: Rendimiento (k6)
+
+on:
+  workflow_dispatch:
+    inputs:
+      escenario:
+        description: Escenario de k6
+        type: choice
+        options: [validaciones, carga, estres]
+        default: carga
+      usuarios:
+        description: Usuarios virtuales (carga) o maximo (estres). Maximo 30 en el plan gratuito.
+        default: '5'
+      duracion:
+        description: Duracion de la carga sostenida (ej. 2m)
+        default: 2m
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Comprobar limites
+        env:
+          USUARIOS: ${{ inputs.usuarios }}
+        run: |
+          [[ "$USUARIOS" =~ ^[0-9]+$ ]] || { echo "usuarios debe ser un numero"; exit 1; }
+          [ "$USUARIOS" -le 30 ] || { echo "Limite de seguridad: maximo 30 usuarios"; exit 1; }
+      - name: Ejecutar escenario
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          VUS: ${{ inputs.usuarios }}
+          MAX_VUS: ${{ inputs.usuarios }}
+          DURACION: ${{ inputs.duracion }}
+          P95_MS: '3000' # plan gratuito (0.1 CPU): umbral mas amplio que en local
+          ESCENARIO: ${{ inputs.escenario }}
+          URL_FRONTEND: ${{ vars.URL_FRONTEND }}
+          URL_BACKEND: ${{ vars.URL_BACKEND }}
+        run: bash .github/scripts/k6.sh "$ESCENARIO" "$URL_FRONTEND" "$URL_BACKEND"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reporte-k6-${{ inputs.escenario }}
+          path: rendimiento/resultados

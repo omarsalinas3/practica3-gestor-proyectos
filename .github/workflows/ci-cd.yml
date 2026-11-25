@@ -1,0 +1,221 @@
+# Pipeline CI/CD del Gestor de proyectos en la nube (GitHub Actions).
+# compilar + pruebas + cobertura -> validar base de datos -> seguridad -> imagenes -> despliegue -> validaciones k6
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cicd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  backend:
+    name: Backend - compilar, pruebas y cobertura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compilar y probar (Maven + Surefire + JaCoCo)
+        working-directory: Ejercicio5MyAPIGestor
+        run: mvn -B -ntp verify
+      - name: Resumen de pruebas y cobertura
+        if: always()
+        run: bash .github/scripts/resumen-pruebas.sh Ejercicio5MyAPIGestor Backend
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reportes-backend
+          path: |
+            Ejercicio5MyAPIGestor/target/surefire-reports
+            Ejercicio5MyAPIGestor/target/site/jacoco
+
+  frontend:
+    name: Frontend - compilar, pruebas y cobertura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compilar y probar (Maven + Surefire + JaCoCo)
+        working-directory: Ejercicio5Cliente
+        run: mvn -B -ntp verify
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Pruebas de los scripts del navegador (node:test + jsdom)
+        working-directory: Ejercicio5Cliente/src/test/js
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+      - name: Resumen de pruebas y cobertura
+        if: always()
+        run: bash .github/scripts/resumen-pruebas.sh Ejercicio5Cliente Frontend
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reportes-frontend
+          path: |
+            Ejercicio5Cliente/target/surefire-reports
+            Ejercicio5Cliente/target/site/jacoco
+
+  base-de-datos:
+    name: Base de datos - lint y validacion del esquema
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: '1' # contenedor efimero sin datos, solo accesible en el runner
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint SQL (sqlfluff)
+        run: |
+          mkdir -p reportes
+          docker run --rm -v "$PWD:/sql" -w /sql sqlfluff/sqlfluff:latest lint database/schema.sql --dialect mariadb > reportes/sqlfluff.txt || true
+          echo "### sqlfluff: $(grep -c '^L:' reportes/sqlfluff.txt || true) avisos de estilo (no bloquean)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validar el esquema en MariaDB
+        env:
+          MARIADB_ID: ${{ job.services.mariadb.id }}
+        run: |
+          docker exec -i "$MARIADB_ID" mariadb -uroot < database/schema.sql
+          docker exec -i "$MARIADB_ID" mariadb -uroot < database/validar.sql | tee reportes/validacion-esquema.txt
+          grep -q "ESQUEMA VALIDO" reportes/validacion-esquema.txt
+          echo "### $(grep 'ESQUEMA VALIDO' reportes/validacion-esquema.txt | tail -1)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reportes-base-de-datos
+          path: reportes
+
+  seguridad:
+    name: Seguridad - SAST (Semgrep) y secretos (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gitleaks revisa todo el historial
+      - name: SAST con Semgrep
+        run: |
+          mkdir -p reportes
+          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep semgrep scan --config=auto --exclude target --exclude node_modules --exclude docs/evidencias \
+            --json --output=reportes/semgrep.json --sarif-output=reportes/semgrep.sarif .
+          bash .github/scripts/resumen-semgrep.sh reportes/semgrep.json
+      - name: Busqueda de secretos con gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source=/repo --redact --no-banner \
+            --report-format=json --report-path=/repo/reportes/gitleaks.json
+          echo "### gitleaks: sin secretos en el historial" >> "$GITHUB_STEP_SUMMARY"
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        if: always() && hashFiles('reportes/semgrep.sarif') != ''
+        with:
+          sarif_file: reportes/semgrep.sarif
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reportes-seguridad
+          path: reportes
+
+  codeql:
+    name: Analisis de codigo - CodeQL
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        lenguaje: [java-kotlin, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.lenguaje }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.lenguaje }}
+
+  imagenes:
+    name: Imagen Docker (${{ matrix.servicio }}) en GitHub Container Registry
+    needs: [backend, frontend, base-de-datos, seguridad]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - servicio: backend
+            carpeta: Ejercicio5MyAPIGestor
+          - servicio: frontend
+            carpeta: Ejercicio5Cliente
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./${{ matrix.carpeta }}
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/gestor-${{ matrix.servicio }}:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/gestor-${{ matrix.servicio }}:latest
+          cache-from: type=gha,scope=${{ matrix.servicio }}
+          cache-to: type=gha,scope=${{ matrix.servicio }},mode=max
+
+  despliegue:
+    name: Despliegue en Render y validaciones k6
+    needs: [imagenes, codeql]
+    runs-on: ubuntu-latest
+    # Se activa cuando Terraform ya creo los servicios y sus identificadores estan en las variables del repositorio.
+    if: github.ref == 'refs/heads/main' && vars.RENDER_BACKEND_ID != ''
+    environment:
+      name: produccion
+      url: ${{ vars.URL_FRONTEND }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Desplegar backend y frontend
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          BACKEND_ID: ${{ vars.RENDER_BACKEND_ID }}
+          FRONTEND_ID: ${{ vars.RENDER_FRONTEND_ID }}
+        run: |
+          bash .github/scripts/desplegar-render.sh "$BACKEND_ID" "backend"
+          bash .github/scripts/desplegar-render.sh "$FRONTEND_ID" "frontend"
+      - name: Validaciones de punta a punta (k6)
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          URL_FRONTEND: ${{ vars.URL_FRONTEND }}
+          URL_BACKEND: ${{ vars.URL_BACKEND }}
+        run: bash .github/scripts/k6.sh validaciones "$URL_FRONTEND" "$URL_BACKEND"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reportes-validaciones-nube
+          path: rendimiento/resultados
