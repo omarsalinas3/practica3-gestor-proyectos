@@ -17,6 +17,14 @@ Cada microservicio tiene su `Dockerfile` en su carpeta. Se construyen en dos eta
 
 ## Desplegar
 
+Primero crea el archivo `.env` (no se versiona) a partir del ejemplo y define tus contraseñas; por ejemplo con `openssl rand -hex 16`:
+
+```bash
+cp .env.example .env
+```
+
+Después:
+
 ```bash
 docker compose up -d --build
 ```
@@ -47,9 +55,11 @@ Los servicios se configuran con variables de entorno, sin tocar el código:
 | Variable | Servicio | Por defecto | Uso |
 |---|---|---|---|
 | `SPRING_DATASOURCE_URL` | backend | `jdbc:mariadb://db:3306/dbgestor` | Conexión a la base de datos |
-| `SPRING_DATASOURCE_USERNAME` / `_PASSWORD` | backend | `gestor` / `gestor_local` | Credenciales de la base de datos |
+| `SPRING_DATASOURCE_USERNAME` / `_PASSWORD` | backend | `gestor` / el valor de `DB_PASSWORD` | Credenciales de la base de datos |
 | `GESTOR_BACKEND_URL` | frontend | `http://backend:8081` | Dirección del backend (propiedad `gestor.backend.url`) |
-| `DB_ROOT_PASSWORD`, `DB_USER`, `DB_PASSWORD` | compose | `root_local`, `gestor`, `gestor_local` | Se pueden definir en un archivo `.env` para cambiar las credenciales |
+| `DB_ROOT_PASSWORD`, `DB_PASSWORD` | compose | sin valor: obligatorias en `.env` | Contraseñas de la base de datos (no se guardan en el repositorio) |
+| `DB_USER` | compose | `gestor` | Usuario de la base de datos |
+| `METRICS_TOKEN` | backend y frontend | vacío | Token Bearer que protege `/actuator/prometheus` |
 
 Fuera de Docker (ejecución local con Maven) el frontend sigue usando `http://localhost:8081` por defecto.
 

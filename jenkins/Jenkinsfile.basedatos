@@ -28,15 +28,18 @@ pipeline {
         }
         stage('Validar esquema (MariaDB temporal)') {
             steps {
+                // La contrasena del contenedor temporal se genera al azar en cada ejecucion y no se imprime (set +x).
                 sh '''
+                    set +x
+                    CI_DB_PWD=$(openssl rand -hex 16)
                     docker rm -f mariadb-ci >/dev/null 2>&1 || true
-                    docker run -d --name mariadb-ci -e MARIADB_ROOT_PASSWORD=ci-temporal mariadb:11
+                    docker run -d --name mariadb-ci -e MARIADB_ROOT_PASSWORD="$CI_DB_PWD" -e MYSQL_PWD="$CI_DB_PWD" mariadb:11 >/dev/null
                     for i in $(seq 1 40); do
-                        docker exec mariadb-ci mariadb -uroot -pci-temporal -e "select 1" >/dev/null 2>&1 && break
+                        docker exec mariadb-ci mariadb -uroot -e "select 1" >/dev/null 2>&1 && break
                         sleep 3
                     done
-                    docker exec -i mariadb-ci mariadb -uroot -pci-temporal < database/schema.sql
-                    docker exec -i mariadb-ci mariadb -uroot -pci-temporal < database/validar.sql
+                    docker exec -i mariadb-ci mariadb -uroot < database/schema.sql
+                    docker exec -i mariadb-ci mariadb -uroot < database/validar.sql
                 '''
             }
             post {

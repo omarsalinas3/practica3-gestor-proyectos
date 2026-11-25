@@ -1,4 +1,5 @@
 # Despliegue de la aplicacion Gestor de proyectos con las imagenes Docker de los microservicios.
+#   Antes: copia .env.example como .env y define las contrasenas (el archivo .env no se versiona).
 #   docker compose up -d --build     -> construye las imagenes y levanta todo
 #   docker compose down              -> detiene (agrega -v para borrar tambien la base de datos)
 # Frontend: http://localhost:9080    Backend: http://localhost:8081
@@ -9,10 +10,10 @@ services:
     image: mariadb:11
     container_name: gestor-db
     environment:
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_local}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Define DB_ROOT_PASSWORD en .env (ver .env.example)}
       MARIADB_DATABASE: dbgestor
       MARIADB_USER: ${DB_USER:-gestor}
-      MARIADB_PASSWORD: ${DB_PASSWORD:-gestor_local}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env (ver .env.example)}
     volumes:
       - dbdata:/var/lib/mysql
       # El esquema se carga solo la primera vez que se crea el volumen.
@@ -35,7 +36,8 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:mariadb://db:3306/dbgestor
       SPRING_DATASOURCE_USERNAME: ${DB_USER:-gestor}
-      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-gestor_local}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env (ver .env.example)}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
     depends_on:
       db:
         condition: service_healthy
@@ -55,6 +57,7 @@ services:
     container_name: gestor-frontend
     environment:
       GESTOR_BACKEND_URL: http://backend:8081
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
     depends_on:
       backend:
         condition: service_healthy
