@@ -1,0 +1,251 @@
+{
+    "metrics": {
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "http_req_duration": {
+            "p(90)": 6.500465999999999,
+            "p(95)": 8.28130775,
+            "p(99)": 12.5931335,
+            "avg": 3.509546040151743,
+            "min": 0.485543,
+            "med": 4.038571,
+            "max": 40.997062,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 6326,
+            "thresholds": {
+                "rate<0.02": false
+            },
+            "value": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 4.038571,
+            "max": 40.997062,
+            "p(90)": 6.500465999999999,
+            "p(95)": 8.28130775,
+            "p(99)": 12.5931335,
+            "avg": 3.509546040151743,
+            "min": 0.485543
+        },
+        "iteration_duration": {
+            "max": 1077.617815,
+            "p(90)": 1028.4732205,
+            "p(95)": 1037.409091,
+            "p(99)": 1047.4562753300002,
+            "avg": 1016.4290063202726,
+            "min": 1009.760974,
+            "med": 1013.2088975
+        },
+        "checks": {
+            "passes": 6184,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.98": false
+            },
+            "value": 1
+        },
+        "http_req_duration{name:POST /consultarProyectos}": {
+            "p(99)": 10.667688959999978,
+            "avg": 5.277608709237451,
+            "min": 3.220626,
+            "med": 4.870611,
+            "max": 18.726527,
+            "p(90)": 7.011825,
+            "p(95)": 8.199956799999997,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "http_req_duration{name:POST /verificarLogin}": {
+            "min": 2.913141,
+            "med": 4.624085,
+            "max": 13.102968,
+            "p(90)": 7.046543,
+            "p(95)": 8.32325,
+            "p(99)": 10.630127200000008,
+            "avg": 5.125782002700897,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "http_reqs": {
+            "count": 6326,
+            "rate": 35.09104515997122
+        },
+        "vus": {
+            "max": 10,
+            "value": 1,
+            "min": 0
+        },
+        "iterations": {
+            "count": 1480,
+            "rate": 8.209729186967659
+        },
+        "group_duration": {
+            "p(90)": 13.7311672,
+            "p(95)": 19.80404959999998,
+            "p(99)": 28.210243160000008,
+            "avg": 7.50378077134539,
+            "min": 1.256283,
+            "med": 8.463061,
+            "max": 46.878118
+        },
+        "http_req_waiting": {
+            "max": 40.63777,
+            "p(90)": 6.301253,
+            "p(95)": 7.990985,
+            "p(99)": 12.39624025,
+            "avg": 3.3318200331963403,
+            "min": 0.416091,
+            "med": 3.8718795000000004
+        },
+        "http_req_receiving": {
+            "max": 1.140295,
+            "p(90)": 0.2575955,
+            "p(95)": 0.3199645,
+            "p(99)": 0.47811275,
+            "avg": 0.15475179987353774,
+            "min": 0.018435,
+            "med": 0.1401975
+        },
+        "data_received": {
+            "rate": 122372.11535750002,
+            "count": 22060500
+        },
+        "http_req_blocked": {
+            "p(90)": 0.008126,
+            "p(95)": 0.01024975,
+            "p(99)": 0.2766545,
+            "avg": 0.009731124091052801,
+            "min": 0.001564,
+            "med": 0.004238,
+            "max": 1.254649
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "http_req_sending": {
+            "p(95)": 0.06395899999999999,
+            "p(99)": 0.10432274999999999,
+            "avg": 0.022974207081884246,
+            "min": 0.004599,
+            "med": 0.014267,
+            "max": 1.090445,
+            "p(90)": 0.047271999999999995
+        },
+        "data_sent": {
+            "count": 801830,
+            "rate": 4447.8426716123495
+        },
+        "http_req_connecting": {
+            "avg": 0.0031138134682263687,
+            "min": 0,
+            "med": 0,
+            "max": 0.532956,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.18991175
+        }
+    },
+    "setup_data": {
+        "idUsuario": 13,
+        "proyectos": [
+            "Proyecto k6 1795568247053-945246 base 1",
+            "Proyecto k6 1795568247053-945246 base 2",
+            "Proyecto k6 1795568247053-945246 base 3"
+        ],
+        "d": {
+            "clave": "Clave-1795568247053-945246",
+            "email": "k6.1795568247053-945246@example.com",
+            "id": "1795568247053-945246",
+            "proyecto": "Proyecto k6 1795568247053-945246"
+        }
+    },
+    "root_group": {
+        "groups": {
+            "navegacion": {
+                "name": "navegacion",
+                "path": "::navegacion",
+                "id": "1fe6daef5976a54c6712eace6310eaa2",
+                "groups": {},
+                "checks": {
+                    "inicio 200": {
+                        "name": "inicio 200",
+                        "path": "::navegacion::inicio 200",
+                        "id": "2a6791219d065c5108bc8b016a1f1bfd",
+                        "passes": 1480,
+                        "fails": 0
+                    },
+                    "login 200": {
+                        "fails": 0,
+                        "name": "login 200",
+                        "path": "::navegacion::login 200",
+                        "id": "b12b28b6254734da9524496248020c0a",
+                        "passes": 1480
+                    }
+                }
+            },
+            "sesion y consulta": {
+                "name": "sesion y consulta",
+                "path": "::sesion y consulta",
+                "id": "4616eefa5b9f7cc4a953e6c50929bd65",
+                "groups": {},
+                "checks": {
+                    "sesion iniciada": {
+                        "fails": 0,
+                        "name": "sesion iniciada",
+                        "path": "::sesion y consulta::sesion iniciada",
+                        "id": "4ed95e08ad8a4f89826c8b891adf1247",
+                        "passes": 1480
+                    },
+                    "proyectos listados": {
+                        "name": "proyectos listados",
+                        "path": "::sesion y consulta::proyectos listados",
+                        "id": "2ae809172ba321a50a014bbdf085161d",
+                        "passes": 1480,
+                        "fails": 0
+                    }
+                }
+            },
+            "escritura": {
+                "checks": {
+                    "proyecto creado": {
+                        "name": "proyecto creado",
+                        "path": "::escritura::proyecto creado",
+                        "id": "1cb67ad13f3376ee31f713e705af495b",
+                        "passes": 132,
+                        "fails": 0
+                    },
+                    "proyecto borrado": {
+                        "fails": 0,
+                        "name": "proyecto borrado",
+                        "path": "::escritura::proyecto borrado",
+                        "id": "e6b86a8925b8e35c1874aed97aea42ee",
+                        "passes": 132
+                    }
+                },
+                "name": "escritura",
+                "path": "::escritura",
+                "id": "d03eac5511aef2e11d429d9eb9346a95",
+                "groups": {}
+            }
+        },
+        "checks": {},
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}
