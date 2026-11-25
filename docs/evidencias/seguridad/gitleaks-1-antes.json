@@ -1,0 +1,23 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 40,
+  "EndLine": 40,
+  "StartColumn": 32,
+  "EndColumn": 72,
+  "Match": "-Dsonar.projectKey=REDACTED ",
+  "Secret": "REDACTED",
+  "File": "jenkins/Jenkinsfile.backend",
+  "SymlinkFile": "",
+  "Commit": "b4339fe0655e5c8e65ef77c92b73809963e60357",
+  "Link": "https://github.com/omarsalinas3/practica3-gestor-proyectos/blob/b4339fe0655e5c8e65ef77c92b73809963e60357/jenkins/Jenkinsfile.backend#L40",
+  "Entropy": 3.916127,
+  "Author": "omarsalinas3",
+  "Email": "salinasomar996@gmail.com",
+  "Date": "2026-10-29T01:29:53Z",
+  "Message": "Practica 3: migracion a Java 21, plugins Sonar/JaCoCo/Surefire, pruebas con 100% de cobertura y pipelines\n\n- Ejercicio5MyAPIGestor: Java 11 -\u003e 21 (Spring Boot 2.7.18, Mockito 5, ByteBuddy 1.14), pruebas Mockito de controladores y modelos\n- Ejercicio5Cliente: Java 17 -\u003e 21, sonar-maven-plugin 5.5.0.6356, pruebas de la clase main\n- Correccion SAST: integridad SRI en recursos CDN\n- database/: esquema dbgestor y validacion; jenkins/: Jenkinsfile de frontend, backend y base de datos",
+  "Tags": [],
+  "Fingerprint": "b4339fe0655e5c8e65ef77c92b73809963e60357:jenkins/Jenkinsfile.backend:generic-api-key:40"
+ }
+]
