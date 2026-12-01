@@ -1,0 +1,251 @@
+{
+    "root_group": {
+        "groups": {
+            "navegacion": {
+                "name": "navegacion",
+                "path": "::navegacion",
+                "id": "1fe6daef5976a54c6712eace6310eaa2",
+                "groups": {},
+                "checks": {
+                    "inicio 200": {
+                        "fails": 0,
+                        "name": "inicio 200",
+                        "path": "::navegacion::inicio 200",
+                        "id": "2a6791219d065c5108bc8b016a1f1bfd",
+                        "passes": 523
+                    },
+                    "login 200": {
+                        "name": "login 200",
+                        "path": "::navegacion::login 200",
+                        "id": "b12b28b6254734da9524496248020c0a",
+                        "passes": 523,
+                        "fails": 0
+                    }
+                }
+            },
+            "sesion y consulta": {
+                "id": "4616eefa5b9f7cc4a953e6c50929bd65",
+                "groups": {},
+                "checks": {
+                    "sesion iniciada": {
+                        "name": "sesion iniciada",
+                        "path": "::sesion y consulta::sesion iniciada",
+                        "id": "4ed95e08ad8a4f89826c8b891adf1247",
+                        "passes": 523,
+                        "fails": 0
+                    },
+                    "proyectos listados": {
+                        "fails": 0,
+                        "name": "proyectos listados",
+                        "path": "::sesion y consulta::proyectos listados",
+                        "id": "2ae809172ba321a50a014bbdf085161d",
+                        "passes": 523
+                    }
+                },
+                "name": "sesion y consulta",
+                "path": "::sesion y consulta"
+            },
+            "escritura": {
+                "id": "d03eac5511aef2e11d429d9eb9346a95",
+                "groups": {},
+                "checks": {
+                    "proyecto creado": {
+                        "id": "1cb67ad13f3376ee31f713e705af495b",
+                        "passes": 48,
+                        "fails": 0,
+                        "name": "proyecto creado",
+                        "path": "::escritura::proyecto creado"
+                    },
+                    "proyecto borrado": {
+                        "id": "e6b86a8925b8e35c1874aed97aea42ee",
+                        "passes": 48,
+                        "fails": 0,
+                        "name": "proyecto borrado",
+                        "path": "::escritura::proyecto borrado"
+                    }
+                },
+                "name": "escritura",
+                "path": "::escritura"
+            }
+        },
+        "checks": {},
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "metrics": {
+        "group_duration": {
+            "min": 106.768198,
+            "med": 192.660552,
+            "max": 946.189712,
+            "p(90)": 341.1743488,
+            "p(95)": 398.56277514999994,
+            "p(99)": 542.2682432299999,
+            "avg": 209.08383833820878
+        },
+        "http_req_duration{name:POST /verificarLogin}": {
+            "max": 479.944983,
+            "p(90)": 190.87540509999997,
+            "p(95)": 207.72692709999984,
+            "p(99)": 315.1352891999997,
+            "avg": 128.41508280916037,
+            "min": 83.428349,
+            "med": 109.7912135,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "http_req_receiving": {
+            "med": 0.110386,
+            "max": 107.022943,
+            "p(90)": 0.55786,
+            "p(95)": 1.2934665,
+            "p(99)": 57.41290360000008,
+            "avg": 1.3989775022261832,
+            "min": 0.023159
+        },
+        "data_sent": {
+            "count": 230946,
+            "rate": 1263.050462387639
+        },
+        "http_req_duration{name:POST /consultarProyectos}": {
+            "p(95)": 213.8384602499998,
+            "p(99)": 322.9029266599985,
+            "avg": 130.5262946993007,
+            "min": 83.104941,
+            "med": 107.3867825,
+            "max": 652.426653,
+            "p(90)": 197.39724379999998,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "iterations": {
+            "count": 523,
+            "rate": 2.860302372973488
+        },
+        "http_req_duration": {
+            "avg": 102.41599547729318,
+            "min": 49.685348,
+            "med": 94.450051,
+            "max": 652.426653,
+            "p(90)": 166.2140485,
+            "p(95)": 197.78241125,
+            "p(99)": 300.34166105,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 94.450051,
+            "max": 652.426653,
+            "p(90)": 166.2140485,
+            "p(95)": 197.78241125,
+            "p(99)": 300.34166105,
+            "avg": 102.41599547729318,
+            "min": 49.685348
+        },
+        "data_received": {
+            "count": 7848844,
+            "rate": 42925.558543592204
+        },
+        "vus_max": {
+            "value": 5,
+            "min": 5,
+            "max": 5
+        },
+        "http_req_sending": {
+            "avg": 0.06051099999999997,
+            "min": 0.016731,
+            "med": 0.059271000000000004,
+            "max": 0.164774,
+            "p(90)": 0.092217,
+            "p(95)": 0.10375125,
+            "p(99)": 0.12391335
+        },
+        "http_req_waiting": {
+            "p(95)": 194.71514175000002,
+            "p(99)": 298.14416525,
+            "avg": 100.95650697506677,
+            "min": 49.266313,
+            "med": 94.045758,
+            "max": 593.442068,
+            "p(90)": 159.982482
+        },
+        "http_reqs": {
+            "count": 2246,
+            "rate": 12.283440018543889
+        },
+        "http_req_connecting": {
+            "max": 16.209158,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.04437107168299199,
+            "min": 0,
+            "med": 0
+        },
+        "iteration_duration": {
+            "avg": 1437.989955290632,
+            "min": 1284.669715,
+            "med": 1375.463053,
+            "max": 2479.266861,
+            "p(90)": 1677.332923,
+            "p(95)": 1753.2436674,
+            "p(99)": 1925.9149333599992
+        },
+        "checks": {
+            "passes": 2188,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.98": false
+            },
+            "value": 1
+        },
+        "http_req_blocked": {
+            "min": 0.000225,
+            "med": 0.000439,
+            "max": 55.093017,
+            "p(90)": 0.000629,
+            "p(95)": 0.000709,
+            "p(99)": 0.0021849500000000197,
+            "avg": 0.11815339581478186
+        },
+        "vus": {
+            "max": 5,
+            "value": 0,
+            "min": 0
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 2246,
+            "thresholds": {
+                "rate<0.02": false
+            },
+            "value": 0
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.05306192520035619,
+            "min": 0,
+            "med": 0,
+            "max": 17.233285
+        }
+    },
+    "setup_data": {
+        "idUsuario": 17,
+        "proyectos": [
+            "Proyecto k6 1796152028522-393321 base 1",
+            "Proyecto k6 1796152028522-393321 base 2",
+            "Proyecto k6 1796152028522-393321 base 3"
+        ],
+        "d": {
+            "clave": "Clave-1796152028522-393321",
+            "email": "k6.1796152028522-393321@example.com",
+            "id": "1796152028522-393321",
+            "proyecto": "Proyecto k6 1796152028522-393321"
+        }
+    }
+}

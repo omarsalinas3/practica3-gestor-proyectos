@@ -1,0 +1,87 @@
+Unable to find image 'grafana/k6:latest' locally
+latest: Pulling from grafana/k6
+2fdc73d4d0db: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b46f6d67c0bc: Pulling fs layer
+4f4fb700ef54: Already exists
+b46f6d67c0bc: Download complete
+44136fa355b3: Already exists
+b46f6d67c0bc: Pull complete
+ca3bf2ad0d23: Download complete
+2fdc73d4d0db: Download complete
+4f4fb700ef54: Pull complete
+2fdc73d4d0db: Pull complete
+Digest: sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+Status: Downloaded newer image for grafana/k6:latest
+time="2026-12-01T19:05:20Z" level=warning msg="The test run was short, report generation was skipped (not enough data)"
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1.0' rate=100.00%
+
+    http_req_failed
+    ✓ 'rate==0.0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 35      1.905547/s
+    checks_succeeded...: 100.00% 35 out of 35
+    checks_failed......: 0.00%   0 out of 35
+
+    ✓ V01 frontend: health responde 200
+    ✓ V01 frontend: estado UP
+    ✓ V01 backend: health responde 200
+    ✓ V01 backend: estado UP
+    ✓ V02 / responde 200
+    ✓ V02 / muestra su contenido
+    ✓ V02 /login responde 200
+    ✓ V02 /login muestra su contenido
+    ✓ V02 /register responde 200
+    ✓ V02 /register muestra su contenido
+    ✓ V02 /inicio responde 200
+    ✓ V02 /inicio muestra su contenido
+    ✓ V02 /tutorial responde 200
+    ✓ V02 /tutorial muestra su contenido
+    ✓ V02 /manual responde 200
+    ✓ V02 /manual muestra su contenido
+    ✓ V03 registro redirige al login
+    ✓ V03 login correcto responde 200
+    ✓ V03 login correcto devuelve el usuario
+    ✓ V03 login con contrasena incorrecta es rechazado
+    ✓ V04 alta de proyecto redirige a inicio
+    ✓ V04 la consulta devuelve el proyecto creado
+    ✓ V04 el proyecto tiene identificador
+    ✓ V05 alta de tarea responde 1
+    ✓ V05 la tarea aparece en su proyecto
+    ✓ V05 alta de comentario aceptada
+    ✓ V05 el comentario aparece en la tarea
+    ✓ V05 limpieza: comentario eliminado
+    ✓ V05 limpieza: tarea eliminada
+    ✓ V06 una peticion mal formada recibe 400 y no 500
+    ✓ V06 actuator no expone configuracion (env -> 404)
+    ✓ V07 proyecto eliminado
+    ✓ V07 el proyecto ya no aparece
+    ✓ V07 usuario eliminado
+    ✓ V07 el usuario eliminado ya no puede entrar
+
+    HTTP
+    http_req_duration..............: avg=695.84ms min=85.89ms med=262.24ms max=8.41s  p(90)=1s     p(95)=1.42s 
+      { expected_response:true }...: avg=695.84ms min=85.89ms med=262.24ms max=8.41s  p(90)=1s     p(95)=1.42s 
+    http_req_failed................: 0.00%  0 out of 26
+    http_reqs......................: 26     1.415549/s
+
+    EXECUTION
+    iteration_duration.............: avg=18.36s   min=18.36s  med=18.36s   max=18.36s p(90)=18.36s p(95)=18.36s
+    iterations.....................: 1      0.054444/s
+    vus............................: 1      min=1       max=1
+    vus_max........................: 1      min=1       max=1
+
+    NETWORK
+    data_received..................: 51 kB  2.8 kB/s
+    data_sent......................: 6.7 kB 363 B/s
+
+
+

@@ -1,0 +1,15 @@
+2026-12-01 11:19:00  SIMULACRO DE INCIDENTE: caida del backend (entorno local)
+2026-12-01 11:19:00  alertas locales activas antes de empezar: 
+2026-12-01 11:19:01  ACCION: docker stop gestor-backend
+2026-12-01 11:19:06  frontend ante la caida: POST /consultarProyectos -> {"error":"No se pudo comunicar con el servicio del backend"} [HTTP 503]
+2026-12-01 11:20:27  DETECCION: primera alerta disparada a los 81 s
+2026-12-01 11:21:48  alertas disparadas: 2  ->        3 ServicioCaido       2 SondaDeDisponibilidadFallida 
+2026-12-01 11:21:49  captura guardada: alertmanager-backend-caido.png
+2026-12-01 11:21:52  captura guardada: grafana-backend-caido.png
+2026-12-01 11:21:53  DIAGNOSTICO: 'docker ps' muestra gestor-backend -> Exited (143) 2 minutes ago
+2026-12-01 11:21:53  CORRECCION: docker start gestor-backend
+2026-12-01 11:22:01  RECUPERACION: backend healthy en 8 s
+2026-12-01 11:22:01  verificacion: POST /consultarProyectos -> HTTP 200
+2026-12-01 11:22:45  RESOLUCION: sin alertas locales activas 44 s despues de la recuperacion
+2026-12-01 11:22:48  captura guardada: grafana-recuperado.png
+2026-12-01 11:22:48  FIN DEL SIMULACRO
