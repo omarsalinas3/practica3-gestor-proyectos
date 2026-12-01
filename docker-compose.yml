@@ -3,7 +3,7 @@
 #   docker compose up -d --build     -> construye las imagenes y levanta todo
 #   docker compose down              -> detiene (agrega -v para borrar tambien la base de datos)
 # Frontend: http://localhost:9080    Backend: http://localhost:8081
-name: gestor-proyectos
+name: gestor-devops
 
 services:
   db:
