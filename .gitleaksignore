@@ -1,3 +1,5 @@
-# Excepciones de gitleaks (falsos positivos revisados).
-# "-Dsonar.projectKey=Ejercicio5MyAPIGestor" es el identificador del proyecto en SonarQube, no una clave.
+# Excepciones de gitleaks: falsos positivos revisados uno por uno.
+# 1) El identificador del proyecto en SonarQube (opcion projectKey del Jenkinsfile del backend) no es una clave.
 b4339fe0655e5c8e65ef77c92b73809963e60357:jenkins/Jenkinsfile.backend:generic-api-key:40
+# 2) La primera version de este archivo citaba ese mismo texto en un comentario.
+38468075e10b865488a04fbd4dd179355d3db77e:.gitleaksignore:generic-api-key:2
