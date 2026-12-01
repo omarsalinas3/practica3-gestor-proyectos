@@ -8,3 +8,5 @@ b4339fe0655e5c8e65ef77c92b73809963e60357:jenkins/Jenkinsfile.backend:generic-api
 c3e156a9ce21875adb8a25fcb2f1020bbb11d995:.github/scripts/sonarqube-efimero.sh:curl-auth-user:14
 c3e156a9ce21875adb8a25fcb2f1020bbb11d995:.github/scripts/sonarqube-efimero.sh:curl-auth-user:42
 c3e156a9ce21875adb8a25fcb2f1020bbb11d995:.github/scripts/sonarqube-efimero.sh:curl-auth-user:43
+# 4) Evidencia exportada de la API de SonarQube: el campo "key" es el nombre del proyecto (Ejercicio5MyAPIGestor), no una clave.
+eb13be38b3fcddae861454f65be3e5c2a6c28107:docs/evidencias/sonarqube/Ejercicio5MyAPIGestor-medidas.json:generic-api-key:1

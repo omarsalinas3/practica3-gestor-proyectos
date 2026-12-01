@@ -78,8 +78,8 @@ Las mismas imágenes Docker (cada `Dockerfile`) se despliegan en la nube constru
 
 | Componente | Plataforma | Dirección |
 |---|---|---|
-| Frontend (`Ejercicio5Cliente`) | Render, servicio web con Docker | https://gestor-frontend-6rbd.onrender.com |
-| Backend (`Ejercicio5MyAPIGestor`) | Render, servicio web con Docker | https://gestor-backend-6s3g.onrender.com |
+| Frontend (`Ejercicio5Cliente`) | Render, servicio web con Docker | https://gestor-iac-frontend-c9bc.onrender.com |
+| Backend (`Ejercicio5MyAPIGestor`) | Render, servicio web con Docker | https://gestor-iac-backend-cs6g.onrender.com |
 | Base de datos | Neon (PostgreSQL 16, región us-west-2) | conexión por variables de entorno |
 
 - El backend usa el mismo JAR que en Docker Compose; en la nube se conecta a PostgreSQL con `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD` (se agregó el driver de PostgreSQL junto al de MariaDB).

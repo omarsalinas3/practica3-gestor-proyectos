@@ -1,6 +1,6 @@
 [
   { "targets": ["http://backend:8081/actuator/health"], "labels": { "entorno": "local", "servicio": "backend" } },
   { "targets": ["http://frontend:9080/login"], "labels": { "entorno": "local", "servicio": "frontend" } },
-  { "targets": ["https://gestor-backend-6s3g.onrender.com/actuator/health"], "labels": { "entorno": "nube", "servicio": "backend" } },
-  { "targets": ["https://gestor-frontend-6rbd.onrender.com/login"], "labels": { "entorno": "nube", "servicio": "frontend" } }
+  { "targets": ["https://gestor-iac-backend-cs6g.onrender.com/actuator/health"], "labels": { "entorno": "nube", "servicio": "backend" } },
+  { "targets": ["https://gestor-iac-frontend-c9bc.onrender.com/login"], "labels": { "entorno": "nube", "servicio": "frontend" } }
 ]

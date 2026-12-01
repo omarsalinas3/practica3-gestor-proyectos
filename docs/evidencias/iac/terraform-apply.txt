@@ -1,0 +1,283 @@
+Terraform apply en GitHub Actions - flujo 'Infraestructura (Terraform)', accion=apply
+Ejecucion 46758417673 (2026-12-01 22:19 UTC): https://github.com/omarsalinas3/practica3-gestor-proyectos/actions/runs/46758417673
+Estado remoto: backend pg (Neon, esquema terraform_gestor). Secretos enmascarados por GitHub (***).
+
+$ terraform init -input=false
+Initializing the backend...
+Successfully configured the backend "pg"! Terraform will automatically
+- Installing render-oss/render v1.9.1...
+- Installed render-oss/render v1.9.1 (signed by a HashiCorp partner, key ID E056C177173659B4)
+- Installing kislerdm/neon v0.18.0...
+- Installed kislerdm/neon v0.18.0 (self-signed, key ID D2D88CF3ABDC92DA)
+Terraform has been successfully initialized!
+
+$ terraform plan -out=cambios.tfplan
+  # neon_project.bd will be created
+  # render_web_service.backend will be created
+  # render_web_service.frontend will be created
+  # terraform_data.config_backend will be created
+  # terraform_data.config_frontend will be created
+Plan: 5 to add, 0 to change, 0 to destroy.
+
+$ terraform apply cambios.tfplan
+neon_project.bd: Creating...
+neon_project.bd: Creation complete after 4s [id=orange-rain-94734352]
+terraform_data.config_backend: Creating...
+terraform_data.config_backend: Creation complete after 0s [id=a1a2d022-1704-801f-2878-008958401d75]
+render_web_service.backend: Creating...
+render_web_service.backend: Creation complete after 4s [id=srv-dc7kg00m7kps739h0un0]
+terraform_data.config_frontend: Creating...
+terraform_data.config_frontend: Creation complete after 0s [id=b3b88c39-8178-cc4e-cc3f-609709df8909]
+render_web_service.frontend: Creating...
+render_web_service.frontend: Creation complete after 5s [id=srv-dc7kg1flot8c73b3kv40]
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+Outputs:
+id_backend = "srv-dc7kg00m7kps739h0un0"
+id_frontend = "srv-dc7kg1flot8c73b3kv40"
+neon_proyecto = "orange-rain-94734352"
+url_backend = "https://gestor-iac-backend-cs6g.onrender.com"
+url_frontend = "https://gestor-iac-frontend-c9bc.onrender.com"
+
+================ Registro completo de plan y apply ================
+terraform plan -input=false -no-color -out=cambios.tfplan | tee plan.txt
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # neon_project.bd will be created
+  + resource "neon_project" "bd" {
+      + autoscaling_limit_max_cu  = 0.25
+      + autoscaling_limit_min_cu  = 0.25
+      + compute_provisioner       = (known after apply)
+      + connection_uri            = (sensitive value)
+      + connection_uri_pooler     = (sensitive value)
+      + database_host             = (known after apply)
+      + database_host_pooler      = (known after apply)
+      + database_name             = (known after apply)
+      + database_password         = (sensitive value)
+      + database_user             = (known after apply)
+      + default_branch_id         = (known after apply)
+      + default_branch_protected  = false
+      + default_endpoint_id       = (known after apply)
+      + history_retention_seconds = 21600
+      + id                        = (known after apply)
+      + name                      = "gestor-iac-bd"
+      + org_id                    = "org-twilight-field-76878033"
+      + pg_version                = 16
+      + region_id                 = "aws-us-west-2"
+      + store_password            = "yes"
+      + suspend_timeout_seconds   = (known after apply)
+
+      + branch (known after apply)
+
+      + maintenance_window (known after apply)
+
+      + primary_compute (known after apply)
+
+      + quota (known after apply)
+    }
+
+  # render_web_service.backend will be created
+  + resource "render_web_service" "backend" {
+      + active_custom_domains         = (known after apply)
+      + env_vars                      = {
+          + "JAVA_TOOL_OPTIONS" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "METRICS_TOKEN" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "SERVER_PORT" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "SPRING_DATASOURCE_PASSWORD" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "SPRING_DATASOURCE_URL" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "SPRING_DATASOURCE_USERNAME" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "SPRING_JPA_SHOW_SQL" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+        }
+      + health_check_path             = "/actuator/health"
+      + id                            = (known after apply)
+      + log_stream_override           = (known after apply)
+      + maintenance_mode              = {
+          + enabled = false
+          + uri     = ""
+        }
+      + max_shutdown_delay_seconds    = (known after apply)
+      + name                          = "gestor-iac-backend"
+      + notification_override         = (known after apply)
+      + num_instances                 = (known after apply)
+      + plan                          = "free"
+      + previews                      = (known after apply)
+      + pull_request_previews_enabled = (known after apply)
+      + region                        = "oregon"
+      + root_directory                = (known after apply)
+      + runtime_source                = {
+          + docker = {
+              + auto_deploy         = false
+              + auto_deploy_trigger = (known after apply)
+              + branch              = "main"
+              + context             = "./Ejercicio5MyAPIGestor"
+              + dockerfile_path     = "./Ejercicio5MyAPIGestor/Dockerfile"
+              + repo_url            = "https://github.com/omarsalinas3/practica3-gestor-proyectos"
+            }
+        }
+      + slug                          = (known after apply)
+      + url                           = (known after apply)
+    }
+
+  # render_web_service.frontend will be created
+  + resource "render_web_service" "frontend" {
+      + active_custom_domains         = (known after apply)
+      + env_vars                      = {
+          + "GESTOR_BACKEND_URL" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "JAVA_TOOL_OPTIONS" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "METRICS_TOKEN" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+          + "SERVER_PORT" = {
+              + generate_value = false
+              + value          = (sensitive value)
+            },
+        }
+      + health_check_path             = "/actuator/health"
+      + id                            = (known after apply)
+      + log_stream_override           = (known after apply)
+      + maintenance_mode              = {
+          + enabled = false
+          + uri     = ""
+        }
+      + max_shutdown_delay_seconds    = (known after apply)
+      + name                          = "gestor-iac-frontend"
+      + notification_override         = (known after apply)
+      + num_instances                 = (known after apply)
+      + plan                          = "free"
+      + previews                      = (known after apply)
+      + pull_request_previews_enabled = (known after apply)
+      + region                        = "oregon"
+      + root_directory                = (known after apply)
+      + runtime_source                = {
+          + docker = {
+              + auto_deploy         = false
+              + auto_deploy_trigger = (known after apply)
+              + branch              = "main"
+              + context             = "./Ejercicio5Cliente"
+              + dockerfile_path     = "./Ejercicio5Cliente/Dockerfile"
+              + repo_url            = "https://github.com/omarsalinas3/practica3-gestor-proyectos"
+            }
+        }
+      + slug                          = (known after apply)
+      + url                           = (known after apply)
+    }
+
+  # terraform_data.config_backend will be created
+  + resource "terraform_data" "config_backend" {
+      + id     = (known after apply)
+      + input  = (known after apply)
+      + output = (known after apply)
+    }
+
+  # terraform_data.config_frontend will be created
+  + resource "terraform_data" "config_frontend" {
+      + id     = (known after apply)
+      + input  = (known after apply)
+      + output = (known after apply)
+    }
+
+Plan: 5 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + destinos_prometheus = [
+      + {
+          + labels  = {
+              + entorno  = "nube"
+              + servicio = "backend"
+            }
+          + targets = [
+              + (known after apply),
+            ]
+        },
+      + {
+          + labels  = {
+              + entorno  = "nube"
+              + servicio = "frontend"
+            }
+          + targets = [
+              + (known after apply),
+            ]
+        },
+    ]
+  + id_backend          = (known after apply)
+  + id_frontend         = (known after apply)
+  + neon_proyecto       = (known after apply)
+  + url_backend         = (known after apply)
+  + url_frontend        = (known after apply)
+terraform apply -input=false -no-color cambios.tfplan
+neon_project.bd: Creating...
+neon_project.bd: Creation complete after 4s [id=orange-rain-94734352]
+terraform_data.config_backend: Creating...
+terraform_data.config_backend: Creation complete after 0s [id=a1a2d022-1704-801f-2878-008958401d75]
+render_web_service.backend: Creating...
+render_web_service.backend: Creation complete after 4s [id=srv-dc7kg00m7kps739h0un0]
+terraform_data.config_frontend: Creating...
+terraform_data.config_frontend: Creation complete after 0s [id=b3b88c39-8178-cc4e-cc3f-609709df8909]
+render_web_service.frontend: Creating...
+render_web_service.frontend: Creation complete after 5s [id=srv-dc7kg1flot8c73b3kv40]
+
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+destinos_prometheus = [
+  {
+    "labels" = {
+      "entorno" = "nube"
+      "servicio" = "backend"
+    }
+    "targets" = [
+      "gestor-iac-backend-cs6g.onrender.com",
+    ]
+  },
+  {
+    "labels" = {
+      "entorno" = "nube"
+      "servicio" = "frontend"
+    }
+    "targets" = [
+      "gestor-iac-frontend-c9bc.onrender.com",
+    ]
+  },
+]
+id_backend = "srv-dc7kg00m7kps739h0un0"
+id_frontend = "srv-dc7kg1flot8c73b3kv40"
+neon_proyecto = "orange-rain-94734352"
+url_backend = "https://gestor-iac-backend-cs6g.onrender.com"
+url_frontend = "https://gestor-iac-frontend-c9bc.onrender.com"
