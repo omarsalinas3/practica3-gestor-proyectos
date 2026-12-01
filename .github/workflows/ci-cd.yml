@@ -157,9 +157,34 @@ jobs:
         with:
           category: /language:${{ matrix.lenguaje }}
 
+  sonarqube:
+    name: Calidad - SonarQube (servidor efimero)
+    runs-on: ubuntu-latest
+    services:
+      sonarqube:
+        image: sonarqube:26.10.0.133078-community
+        env:
+          SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: 'true' # el ejecutor no permite subir vm.max_map_count
+        ports:
+          - 9000:9000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Analizar los tres componentes y esperar el Quality Gate
+        run: bash .github/scripts/sonarqube-efimero.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reportes-sonarqube
+          path: reportes/sonarqube
+
   imagenes:
     name: Imagen Docker (${{ matrix.servicio }}) en GitHub Container Registry
-    needs: [backend, frontend, base-de-datos, seguridad]
+    needs: [backend, frontend, base-de-datos, seguridad, sonarqube]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
