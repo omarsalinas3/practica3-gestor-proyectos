@@ -3,3 +3,8 @@
 b4339fe0655e5c8e65ef77c92b73809963e60357:jenkins/Jenkinsfile.backend:generic-api-key:40
 # 2) La primera version de este archivo citaba ese mismo texto en un comentario.
 38468075e10b865488a04fbd4dd179355d3db77e:.gitleaksignore:generic-api-key:2
+# 3) La primera version de .github/scripts/sonarqube-efimero.sh usaba curl con la clave inicial del proveedor
+#    de un servidor SonarQube temporal (vive solo durante el trabajo de CI). Ya se reemplazo por archivos de configuracion.
+c3e156a9ce21875adb8a25fcb2f1020bbb11d995:.github/scripts/sonarqube-efimero.sh:curl-auth-user:14
+c3e156a9ce21875adb8a25fcb2f1020bbb11d995:.github/scripts/sonarqube-efimero.sh:curl-auth-user:42
+c3e156a9ce21875adb8a25fcb2f1020bbb11d995:.github/scripts/sonarqube-efimero.sh:curl-auth-user:43

@@ -33,7 +33,8 @@ echo "SonarQube en linea: $(curl -s "$URL/api/system/status")"
 # El servidor vive solo durante este trabajo. Antes de usarlo se reemplaza la clave inicial del
 # proveedor por una aleatoria que nunca se imprime (add-mask) y se genera un token de analisis.
 USUARIO_INICIAL=admin; CLAVE_INICIAL=admin
-NUEVA="$(openssl rand -hex 16)"; echo "::add-mask::$NUEVA"
+# SonarQube exige mayuscula, minuscula, digito y simbolo: se antepone un prefijo fijo a la parte aleatoria.
+NUEVA="Aa1-$(openssl rand -hex 16)"; echo "::add-mask::$NUEVA"
 credenciales inicial "$USUARIO_INICIAL" "$CLAVE_INICIAL"
 llamar inicial POST /api/users/change_password \
   --data-urlencode "login=$USUARIO_INICIAL" --data-urlencode "previousPassword=$CLAVE_INICIAL" --data-urlencode "password=$NUEVA" > /dev/null
