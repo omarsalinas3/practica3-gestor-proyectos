@@ -1,0 +1,6 @@
+# Configuracion de CodeQL: las evidencias y resultados (reportes HTML generados por k6) no son codigo del proyecto.
+name: gestor
+paths-ignore:
+  - docs/evidencias/**
+  - rendimiento/resultados/**
+  - "**/node_modules/**"

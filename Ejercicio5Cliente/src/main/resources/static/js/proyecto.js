@@ -298,7 +298,7 @@ function validarTarea(){
 		success: function(data){
 			console.log(data);
             var id = document.getElementById("IdProyectoURL").value;
-			var url = `proyecto?id_proyecto=${id}`;
+			var url = `proyecto?id_proyecto=${encodeURIComponent(id)}`;
             window.location.href= url;}
 	})
 }
@@ -318,7 +318,7 @@ function validarTarea2(){
 		success: function(data){
 			console.log(data);
             var id = document.getElementById("IdProyectoURL").value;
-			var url = `proyecto?id_proyecto=${id}`;
+			var url = `proyecto?id_proyecto=${encodeURIComponent(id)}`;
             window.location.href= url;}
 	})
 }
@@ -339,7 +339,7 @@ function validarTarea3(){
 		success: function(data){
 			console.log(data);
             var id = document.getElementById("IdProyectoURL").value;
-			var url = `proyecto?id_proyecto=${id}`;
+			var url = `proyecto?id_proyecto=${encodeURIComponent(id)}`;
             window.location.href= url;}
 	})
 }
@@ -353,7 +353,7 @@ function eliminarTarea(id_tarea){
 		type : "POST",
 		success: function(){
 			var id = document.getElementById("IdProyectoURL").value;
-			var url = `proyecto?id_proyecto=${id}`;
+			var url = `proyecto?id_proyecto=${encodeURIComponent(id)}`;
             window.location.href= url;}
 	});
 }
@@ -410,7 +410,7 @@ function verificarComentario(){
 		success: function(data){
 			console.log(data);
 			var id = document.getElementById("IdProyectoURL").value;
-			var url = `proyecto?id_proyecto=${id}`;
+			var url = `proyecto?id_proyecto=${encodeURIComponent(id)}`;
             window.location.href= url;}
 	})
 }*/
@@ -444,7 +444,7 @@ function guardarComentario(){
                 console.log('Comentario guardado exitosamente');
                 // Puedes actualizar la UI si es necesario
                 var id = document.getElementById("IdProyectoURL").value;
-				var url = `proyecto?id_proyecto=${id}`;
+				var url = `proyecto?id_proyecto=${encodeURIComponent(id)}`;
 	            window.location.href= url;
             },
             error: function(error) {
