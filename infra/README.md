@@ -27,6 +27,14 @@ terraform plan
 terraform apply
 ```
 
+## Estado remoto en Neon: identificador del endpoint
+
+El cliente PostgreSQL que incluye Terraform 1.9 no envía SNI, así que Neon rechaza la conexión con `Endpoint ID is not specified`. El flujo de GitHub Actions lo resuelve solo (deriva `ep-...` del host de `PG_CONN_STR` y lo pasa en `PGOPTIONS`). En local hay que hacer lo mismo antes de `terraform init`:
+
+```powershell
+$env:PGOPTIONS = 'endpoint=ep-xxxxxx-xxxxxx'   # primer segmento del host de la cadena de conexión
+```
+
 ## Limitación conocida
 
 El proveedor `render-oss/render` 1.9.1 no puede actualizar servicios del plan gratuito (issue #80). Por eso un cambio de configuración **recrea** el servicio (`replace_triggered_by`); los cambios de código se despliegan por la API desde el pipeline CI/CD.

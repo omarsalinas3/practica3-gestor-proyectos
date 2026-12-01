@@ -71,6 +71,19 @@ jobs:
             [ -n "${!v}" ] || { echo "Falta configurar: $v"; faltan=1; }
           done
           exit $faltan
+      - name: Indicar el endpoint de Neon al cliente PostgreSQL
+        # El cliente PostgreSQL de Terraform 1.9 no envia SNI y Neon responde "Endpoint ID is not specified".
+        # Se deriva el identificador del endpoint (ep-...) del host de PG_CONN_STR y se pasa por PGOPTIONS.
+        run: |
+          case "$PG_CONN_STR" in
+            *options=*) echo "La cadena ya incluye options; no se agrega nada." ;;
+            *)
+              host="${PG_CONN_STR#*@}"
+              host="${host%%[/:?]*}"
+              echo "Endpoint de Neon: ${host%%.*}"
+              echo "PGOPTIONS=endpoint=${host%%.*}" >> "$GITHUB_ENV"
+              ;;
+          esac
       - run: terraform init -input=false
       - name: Plan
         if: inputs.accion != 'destroy'
@@ -89,5 +102,5 @@ jobs:
           {
             echo "## Terraform $ACCION"
             if [ -f plan.txt ]; then echo '```'; grep -E "^(  # |Plan:|No changes)" plan.txt; echo '```'; fi
-            if [ "$ACCION" = "apply" ]; then echo '```'; terraform output -no-color; echo '```'; fi
+            if [ "$ACCION" = "apply" ]; then echo '```'; terraform output -no-color || true; echo '```'; fi
           } >> "$GITHUB_STEP_SUMMARY"
