@@ -1,19 +1,19 @@
 Unable to find image 'grafana/k6:latest' locally
 latest: Pulling from grafana/k6
-2fdc73d4d0db: Pulling fs layer
 4f4fb700ef54: Pulling fs layer
 b46f6d67c0bc: Pulling fs layer
+2fdc73d4d0db: Pulling fs layer
 4f4fb700ef54: Already exists
 b46f6d67c0bc: Download complete
 44136fa355b3: Already exists
+2fdc73d4d0db: Download complete
 b46f6d67c0bc: Pull complete
 ca3bf2ad0d23: Download complete
-2fdc73d4d0db: Download complete
 4f4fb700ef54: Pull complete
 2fdc73d4d0db: Pull complete
 Digest: sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
 Status: Downloaded newer image for grafana/k6:latest
-time="2026-12-01T19:05:20Z" level=warning msg="The test run was short, report generation was skipped (not enough data)"
+time="2026-12-01T22:33:23Z" level=warning msg="The test run was short, report generation was skipped (not enough data)"
 
 
   █ THRESHOLDS 
@@ -27,9 +27,9 @@ time="2026-12-01T19:05:20Z" level=warning msg="The test run was short, report ge
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 35      1.905547/s
-    checks_succeeded...: 100.00% 35 out of 35
-    checks_failed......: 0.00%   0 out of 35
+    checks_total.......: 39      2.350194/s
+    checks_succeeded...: 100.00% 39 out of 39
+    checks_failed......: 0.00%   0 out of 39
 
     ✓ V01 frontend: health responde 200
     ✓ V01 frontend: estado UP
@@ -61,6 +61,10 @@ time="2026-12-01T19:05:20Z" level=warning msg="The test run was short, report ge
     ✓ V05 limpieza: comentario eliminado
     ✓ V05 limpieza: tarea eliminada
     ✓ V06 una peticion mal formada recibe 400 y no 500
+    ✓ V06 frontend: metricas sin token -> 401
+    ✓ V06 frontend: metricas con token -> 200
+    ✓ V06 backend: metricas sin token -> 401
+    ✓ V06 backend: metricas con token -> 200
     ✓ V06 actuator no expone configuracion (env -> 404)
     ✓ V07 proyecto eliminado
     ✓ V07 el proyecto ya no aparece
@@ -68,20 +72,20 @@ time="2026-12-01T19:05:20Z" level=warning msg="The test run was short, report ge
     ✓ V07 el usuario eliminado ya no puede entrar
 
     HTTP
-    http_req_duration..............: avg=695.84ms min=85.89ms med=262.24ms max=8.41s  p(90)=1s     p(95)=1.42s 
-      { expected_response:true }...: avg=695.84ms min=85.89ms med=262.24ms max=8.41s  p(90)=1s     p(95)=1.42s 
-    http_req_failed................: 0.00%  0 out of 26
-    http_reqs......................: 26     1.415549/s
+    http_req_duration..............: avg=550.68ms min=41.11ms med=203.32ms max=8.1s   p(90)=754.2ms p(95)=1.23s 
+      { expected_response:true }...: avg=550.68ms min=41.11ms med=203.32ms max=8.1s   p(90)=754.2ms p(95)=1.23s 
+    http_req_failed................: 0.00%  0 out of 30
+    http_reqs......................: 30     1.807841/s
 
     EXECUTION
-    iteration_duration.............: avg=18.36s   min=18.36s  med=18.36s   max=18.36s p(90)=18.36s p(95)=18.36s
-    iterations.....................: 1      0.054444/s
+    iteration_duration.............: avg=16.59s   min=16.59s  med=16.59s   max=16.59s p(90)=16.59s  p(95)=16.59s
+    iterations.....................: 1      0.060261/s
     vus............................: 1      min=1       max=1
     vus_max........................: 1      min=1       max=1
 
     NETWORK
-    data_received..................: 51 kB  2.8 kB/s
-    data_sent......................: 6.7 kB 363 B/s
+    data_received..................: 463 kB 28 kB/s
+    data_sent......................: 8.5 kB 512 B/s
 
 
 

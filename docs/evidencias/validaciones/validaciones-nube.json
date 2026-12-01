@@ -1,186 +1,64 @@
 {
-    "metrics": {
-        "checks": {
-            "fails": 0,
-            "passes": 35,
-            "thresholds": {
-                "rate==1.0": false
-            },
-            "value": 1
-        },
-        "http_req_duration": {
-            "max": 8411.975487,
-            "p(90)": 1004.0586805,
-            "p(95)": 1425.51234,
-            "avg": 695.849222730769,
-            "min": 85.896629,
-            "med": 262.243694
-        },
-        "http_req_blocked": {
-            "p(90)": 0.0006460000000000001,
-            "p(95)": 26.4787045,
-            "avg": 10.367885538461529,
-            "min": 0.00023,
-            "med": 0.000301,
-            "max": 234.251849
-        },
-        "data_received": {
-            "rate": 2771.481739322393,
-            "count": 50905
-        },
-        "http_reqs": {
-            "count": 26,
-            "rate": 1.4155490663467678
-        },
-        "http_req_receiving": {
-            "med": 0.0661945,
-            "max": 94.356943,
-            "p(90)": 45.506878,
-            "p(95)": 90.621545,
-            "avg": 10.688602961538464,
-            "min": 0.055904
-        },
-        "group_duration": {
-            "max": 9791.403549,
-            "p(90)": 5526.905502000003,
-            "p(95)": 7659.1545254999955,
-            "avg": 2623.8607484285717,
-            "min": 288.793457,
-            "med": 2012.473753
-        },
-        "data_sent": {
-            "count": 6667,
-            "rate": 362.9794471282269
-        },
-        "iterations": {
-            "count": 1,
-            "rate": 0.05444419485949107
-        },
-        "http_req_connecting": {
-            "med": 0,
-            "max": 2.986212,
-            "p(90)": 0,
-            "p(95)": 2.06411925,
-            "avg": 0.2207065769230769,
-            "min": 0
-        },
-        "http_req_failed": {
-            "passes": 0,
-            "fails": 26,
-            "thresholds": {
-                "rate==0.0": false
-            },
-            "value": 0
-        },
-        "http_req_sending": {
-            "avg": 0.09139226923076924,
-            "min": 0.034742,
-            "med": 0.094182,
-            "max": 0.172179,
-            "p(90)": 0.120276,
-            "p(95)": 0.1267765
-        },
-        "http_req_waiting": {
-            "avg": 685.0692275000001,
-            "min": 85.70502,
-            "med": 262.027989,
-            "max": 8411.829067,
-            "p(90)": 1003.8251385,
-            "p(95)": 1425.34401
-        },
-        "vus": {
-            "value": 1,
-            "min": 1,
-            "max": 1
-        },
-        "vus_max": {
-            "value": 1,
-            "min": 1,
-            "max": 1
-        },
-        "http_req_tls_handshaking": {
-            "max": 198.533691,
-            "p(90)": 0,
-            "p(95)": 4.7418232499999995,
-            "avg": 7.8790816153846155,
-            "min": 0,
-            "med": 0
-        },
-        "http_req_duration{expected_response:true}": {
-            "avg": 695.849222730769,
-            "min": 85.896629,
-            "med": 262.243694,
-            "max": 8411.975487,
-            "p(90)": 1004.0586805,
-            "p(95)": 1425.51234
-        },
-        "iteration_duration": {
-            "avg": 18367.314433,
-            "min": 18367.314433,
-            "med": 18367.314433,
-            "max": 18367.314433,
-            "p(90)": 18367.314433,
-            "p(95)": 18367.314433
-        }
-    },
     "root_group": {
+        "name": "",
         "path": "",
         "id": "d41d8cd98f00b204e9800998ecf8427e",
         "groups": {
             "V01 Disponibilidad de los servicios": {
+                "name": "V01 Disponibilidad de los servicios",
                 "path": "::V01 Disponibilidad de los servicios",
                 "id": "e7c8f4f3f44e09dfab96739a27fb7a0c",
                 "groups": {},
                 "checks": {
                     "V01 frontend: health responde 200": {
-                        "name": "V01 frontend: health responde 200",
                         "path": "::V01 Disponibilidad de los servicios::V01 frontend: health responde 200",
                         "id": "5828477d1598da8337a63990290bbd5f",
                         "passes": 1,
-                        "fails": 0
+                        "fails": 0,
+                        "name": "V01 frontend: health responde 200"
                     },
                     "V01 frontend: estado UP": {
-                        "fails": 0,
-                        "name": "V01 frontend: estado UP",
                         "path": "::V01 Disponibilidad de los servicios::V01 frontend: estado UP",
                         "id": "6a247bb53bfccbdd45e7eed9232488f5",
-                        "passes": 1
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "V01 frontend: estado UP"
                     },
                     "V01 backend: health responde 200": {
-                        "id": "092e3b1369f941fde88185dae17569ba",
                         "passes": 1,
                         "fails": 0,
                         "name": "V01 backend: health responde 200",
-                        "path": "::V01 Disponibilidad de los servicios::V01 backend: health responde 200"
+                        "path": "::V01 Disponibilidad de los servicios::V01 backend: health responde 200",
+                        "id": "092e3b1369f941fde88185dae17569ba"
                     },
                     "V01 backend: estado UP": {
-                        "passes": 1,
-                        "fails": 0,
                         "name": "V01 backend: estado UP",
                         "path": "::V01 Disponibilidad de los servicios::V01 backend: estado UP",
-                        "id": "f69b75443e79bb1b72faee468f280b63"
+                        "id": "f69b75443e79bb1b72faee468f280b63",
+                        "passes": 1,
+                        "fails": 0
                     }
-                },
-                "name": "V01 Disponibilidad de los servicios"
+                }
             },
             "V02 Paginas del frontend": {
+                "name": "V02 Paginas del frontend",
                 "path": "::V02 Paginas del frontend",
                 "id": "f2525259408e4899d7bef4e5aaa9ad9a",
                 "groups": {},
                 "checks": {
                     "V02 / responde 200": {
+                        "passes": 1,
+                        "fails": 0,
                         "name": "V02 / responde 200",
                         "path": "::V02 Paginas del frontend::V02 / responde 200",
-                        "id": "a1ba5123a2072d0ee3cd85df3c0b49bd",
-                        "passes": 1,
-                        "fails": 0
+                        "id": "a1ba5123a2072d0ee3cd85df3c0b49bd"
                     },
                     "V02 / muestra su contenido": {
+                        "passes": 1,
                         "fails": 0,
                         "name": "V02 / muestra su contenido",
                         "path": "::V02 Paginas del frontend::V02 / muestra su contenido",
-                        "id": "52d021fbd63dcef4bbcc3ff9bc839e07",
-                        "passes": 1
+                        "id": "52d021fbd63dcef4bbcc3ff9bc839e07"
                     },
                     "V02 /login responde 200": {
                         "name": "V02 /login responde 200",
@@ -197,53 +75,53 @@
                         "fails": 0
                     },
                     "V02 /register responde 200": {
-                        "fails": 0,
                         "name": "V02 /register responde 200",
                         "path": "::V02 Paginas del frontend::V02 /register responde 200",
                         "id": "67f5d1cdaa5611f1048ae9409c1ef093",
-                        "passes": 1
+                        "passes": 1,
+                        "fails": 0
                     },
                     "V02 /register muestra su contenido": {
-                        "fails": 0,
                         "name": "V02 /register muestra su contenido",
                         "path": "::V02 Paginas del frontend::V02 /register muestra su contenido",
                         "id": "a6328f1a0caf4daa73d13cd4f6e7c21d",
-                        "passes": 1
+                        "passes": 1,
+                        "fails": 0
                     },
                     "V02 /inicio responde 200": {
-                        "passes": 1,
                         "fails": 0,
                         "name": "V02 /inicio responde 200",
                         "path": "::V02 Paginas del frontend::V02 /inicio responde 200",
-                        "id": "3902bab120a7b8cc25711d805463f1d3"
+                        "id": "3902bab120a7b8cc25711d805463f1d3",
+                        "passes": 1
                     },
                     "V02 /inicio muestra su contenido": {
-                        "fails": 0,
                         "name": "V02 /inicio muestra su contenido",
                         "path": "::V02 Paginas del frontend::V02 /inicio muestra su contenido",
                         "id": "9f8dab814c43f7c0918e41d595916272",
-                        "passes": 1
+                        "passes": 1,
+                        "fails": 0
                     },
                     "V02 /tutorial responde 200": {
+                        "id": "32d9b8484d34c907d93ee39d17276191",
+                        "passes": 1,
                         "fails": 0,
                         "name": "V02 /tutorial responde 200",
-                        "path": "::V02 Paginas del frontend::V02 /tutorial responde 200",
-                        "id": "32d9b8484d34c907d93ee39d17276191",
-                        "passes": 1
+                        "path": "::V02 Paginas del frontend::V02 /tutorial responde 200"
                     },
                     "V02 /tutorial muestra su contenido": {
-                        "passes": 1,
                         "fails": 0,
                         "name": "V02 /tutorial muestra su contenido",
                         "path": "::V02 Paginas del frontend::V02 /tutorial muestra su contenido",
-                        "id": "9cadab5723be20e4639e6d2f70f43307"
+                        "id": "9cadab5723be20e4639e6d2f70f43307",
+                        "passes": 1
                     },
                     "V02 /manual responde 200": {
+                        "name": "V02 /manual responde 200",
+                        "path": "::V02 Paginas del frontend::V02 /manual responde 200",
                         "id": "d54ecfd6e868f4053127226e94415a05",
                         "passes": 1,
-                        "fails": 0,
-                        "name": "V02 /manual responde 200",
-                        "path": "::V02 Paginas del frontend::V02 /manual responde 200"
+                        "fails": 0
                     },
                     "V02 /manual muestra su contenido": {
                         "name": "V02 /manual muestra su contenido",
@@ -252,35 +130,31 @@
                         "passes": 1,
                         "fails": 0
                     }
-                },
-                "name": "V02 Paginas del frontend"
+                }
             },
             "V03 Registro y autenticacion": {
-                "name": "V03 Registro y autenticacion",
-                "path": "::V03 Registro y autenticacion",
-                "id": "e85c75400a998c2a8e79ebf31db146c0",
                 "groups": {},
                 "checks": {
                     "V03 registro redirige al login": {
-                        "passes": 1,
-                        "fails": 0,
                         "name": "V03 registro redirige al login",
                         "path": "::V03 Registro y autenticacion::V03 registro redirige al login",
-                        "id": "169affdf517bf539d17d538f04f9b870"
-                    },
-                    "V03 login correcto responde 200": {
-                        "name": "V03 login correcto responde 200",
-                        "path": "::V03 Registro y autenticacion::V03 login correcto responde 200",
-                        "id": "00b3148d9ae02f7f19a57ed34bba5501",
+                        "id": "169affdf517bf539d17d538f04f9b870",
                         "passes": 1,
                         "fails": 0
                     },
-                    "V03 login correcto devuelve el usuario": {
+                    "V03 login correcto responde 200": {
+                        "path": "::V03 Registro y autenticacion::V03 login correcto responde 200",
+                        "id": "00b3148d9ae02f7f19a57ed34bba5501",
+                        "passes": 1,
                         "fails": 0,
-                        "name": "V03 login correcto devuelve el usuario",
+                        "name": "V03 login correcto responde 200"
+                    },
+                    "V03 login correcto devuelve el usuario": {
                         "path": "::V03 Registro y autenticacion::V03 login correcto devuelve el usuario",
                         "id": "185017991967cdb795ef7af6ec0ff110",
-                        "passes": 1
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "V03 login correcto devuelve el usuario"
                     },
                     "V03 login con contrasena incorrecta es rechazado": {
                         "name": "V03 login con contrasena incorrecta es rechazado",
@@ -289,7 +163,10 @@
                         "passes": 1,
                         "fails": 0
                     }
-                }
+                },
+                "name": "V03 Registro y autenticacion",
+                "path": "::V03 Registro y autenticacion",
+                "id": "e85c75400a998c2a8e79ebf31db146c0"
             },
             "V04 Proyectos": {
                 "name": "V04 Proyectos",
@@ -298,11 +175,11 @@
                 "groups": {},
                 "checks": {
                     "V04 alta de proyecto redirige a inicio": {
+                        "path": "::V04 Proyectos::V04 alta de proyecto redirige a inicio",
                         "id": "e46f00208d3763f91fdeeb032b9f151b",
                         "passes": 1,
                         "fails": 0,
-                        "name": "V04 alta de proyecto redirige a inicio",
-                        "path": "::V04 Proyectos::V04 alta de proyecto redirige a inicio"
+                        "name": "V04 alta de proyecto redirige a inicio"
                     },
                     "V04 la consulta devuelve el proyecto creado": {
                         "name": "V04 la consulta devuelve el proyecto creado",
@@ -312,33 +189,32 @@
                         "fails": 0
                     },
                     "V04 el proyecto tiene identificador": {
+                        "passes": 1,
+                        "fails": 0,
                         "name": "V04 el proyecto tiene identificador",
                         "path": "::V04 Proyectos::V04 el proyecto tiene identificador",
-                        "id": "02b58670cf61ede80a03855a3c9bf783",
-                        "passes": 1,
-                        "fails": 0
+                        "id": "02b58670cf61ede80a03855a3c9bf783"
                     }
                 }
             },
             "V05 Tareas y comentarios (integracion con la base de datos)": {
-                "name": "V05 Tareas y comentarios (integracion con la base de datos)",
                 "path": "::V05 Tareas y comentarios (integracion con la base de datos)",
                 "id": "c5e28a5cb7fd0e504c98d7d535a07dec",
                 "groups": {},
                 "checks": {
                     "V05 alta de tarea responde 1": {
-                        "passes": 1,
-                        "fails": 0,
                         "name": "V05 alta de tarea responde 1",
                         "path": "::V05 Tareas y comentarios (integracion con la base de datos)::V05 alta de tarea responde 1",
-                        "id": "d83a4dfc54cce2746e84edd4fa395570"
+                        "id": "d83a4dfc54cce2746e84edd4fa395570",
+                        "passes": 1,
+                        "fails": 0
                     },
                     "V05 la tarea aparece en su proyecto": {
-                        "path": "::V05 Tareas y comentarios (integracion con la base de datos)::V05 la tarea aparece en su proyecto",
                         "id": "8dd9a9b30ebb5aa5ac74b8e11a865ca2",
                         "passes": 1,
                         "fails": 0,
-                        "name": "V05 la tarea aparece en su proyecto"
+                        "name": "V05 la tarea aparece en su proyecto",
+                        "path": "::V05 Tareas y comentarios (integracion con la base de datos)::V05 la tarea aparece en su proyecto"
                     },
                     "V05 alta de comentario aceptada": {
                         "name": "V05 alta de comentario aceptada",
@@ -348,11 +224,11 @@
                         "fails": 0
                     },
                     "V05 el comentario aparece en la tarea": {
-                        "fails": 0,
                         "name": "V05 el comentario aparece en la tarea",
                         "path": "::V05 Tareas y comentarios (integracion con la base de datos)::V05 el comentario aparece en la tarea",
                         "id": "b7310109b04810cbad1b8506ccbd7545",
-                        "passes": 1
+                        "passes": 1,
+                        "fails": 0
                     },
                     "V05 limpieza: comentario eliminado": {
                         "path": "::V05 Tareas y comentarios (integracion con la base de datos)::V05 limpieza: comentario eliminado",
@@ -362,18 +238,16 @@
                         "name": "V05 limpieza: comentario eliminado"
                     },
                     "V05 limpieza: tarea eliminada": {
-                        "passes": 1,
-                        "fails": 0,
                         "name": "V05 limpieza: tarea eliminada",
                         "path": "::V05 Tareas y comentarios (integracion con la base de datos)::V05 limpieza: tarea eliminada",
-                        "id": "ce0d5e18a95e96a5954c45e2ce6784c5"
+                        "id": "ce0d5e18a95e96a5954c45e2ce6784c5",
+                        "passes": 1,
+                        "fails": 0
                     }
-                }
+                },
+                "name": "V05 Tareas y comentarios (integracion con la base de datos)"
             },
             "V06 Seguridad y manejo de errores": {
-                "name": "V06 Seguridad y manejo de errores",
-                "path": "::V06 Seguridad y manejo de errores",
-                "id": "1ae83231c0015bd88bb4598b50aae85d",
                 "groups": {},
                 "checks": {
                     "V06 una peticion mal formada recibe 400 y no 500": {
@@ -383,6 +257,34 @@
                         "passes": 1,
                         "fails": 0
                     },
+                    "V06 frontend: metricas sin token -> 401": {
+                        "name": "V06 frontend: metricas sin token -> 401",
+                        "path": "::V06 Seguridad y manejo de errores::V06 frontend: metricas sin token -> 401",
+                        "id": "17320b04480e5abebcafbf7178066427",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "V06 frontend: metricas con token -> 200": {
+                        "name": "V06 frontend: metricas con token -> 200",
+                        "path": "::V06 Seguridad y manejo de errores::V06 frontend: metricas con token -> 200",
+                        "id": "e7bcb2956a2be2de192f306aeaa31a91",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "V06 backend: metricas sin token -> 401": {
+                        "fails": 0,
+                        "name": "V06 backend: metricas sin token -> 401",
+                        "path": "::V06 Seguridad y manejo de errores::V06 backend: metricas sin token -> 401",
+                        "id": "19eef53133e73c3a0301ed1148a4c6ee",
+                        "passes": 1
+                    },
+                    "V06 backend: metricas con token -> 200": {
+                        "fails": 0,
+                        "name": "V06 backend: metricas con token -> 200",
+                        "path": "::V06 Seguridad y manejo de errores::V06 backend: metricas con token -> 200",
+                        "id": "45aaebbb0550be2ef9bff701a4c56800",
+                        "passes": 1
+                    },
                     "V06 actuator no expone configuracion (env -> 404)": {
                         "name": "V06 actuator no expone configuracion (env -> 404)",
                         "path": "::V06 Seguridad y manejo de errores::V06 actuator no expone configuracion (env -> 404)",
@@ -390,17 +292,23 @@
                         "passes": 1,
                         "fails": 0
                     }
-                }
+                },
+                "name": "V06 Seguridad y manejo de errores",
+                "path": "::V06 Seguridad y manejo de errores",
+                "id": "1ae83231c0015bd88bb4598b50aae85d"
             },
             "V07 Limpieza de los datos de prueba": {
+                "name": "V07 Limpieza de los datos de prueba",
+                "path": "::V07 Limpieza de los datos de prueba",
+                "id": "68870765daa726a0d2cf4bbab24ae666",
                 "groups": {},
                 "checks": {
                     "V07 proyecto eliminado": {
+                        "fails": 0,
+                        "name": "V07 proyecto eliminado",
                         "path": "::V07 Limpieza de los datos de prueba::V07 proyecto eliminado",
                         "id": "fd5b9714852eb239c3341a0605023cdc",
-                        "passes": 1,
-                        "fails": 0,
-                        "name": "V07 proyecto eliminado"
+                        "passes": 1
                     },
                     "V07 el proyecto ya no aparece": {
                         "name": "V07 el proyecto ya no aparece",
@@ -417,19 +325,139 @@
                         "fails": 0
                     },
                     "V07 el usuario eliminado ya no puede entrar": {
-                        "name": "V07 el usuario eliminado ya no puede entrar",
-                        "path": "::V07 Limpieza de los datos de prueba::V07 el usuario eliminado ya no puede entrar",
                         "id": "7e118bc1a18ad8a1e47178ee68583443",
                         "passes": 1,
-                        "fails": 0
+                        "fails": 0,
+                        "name": "V07 el usuario eliminado ya no puede entrar",
+                        "path": "::V07 Limpieza de los datos de prueba::V07 el usuario eliminado ya no puede entrar"
                     }
-                },
-                "name": "V07 Limpieza de los datos de prueba",
-                "path": "::V07 Limpieza de los datos de prueba",
-                "id": "68870765daa726a0d2cf4bbab24ae666"
+                }
             }
         },
-        "checks": {},
-        "name": ""
+        "checks": {}
+    },
+    "metrics": {
+        "iterations": {
+            "count": 1,
+            "rate": 0.06026137922725752
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 29.973035,
+            "p(90)": 0,
+            "p(95)": 12.916225299999933,
+            "avg": 1.7819027
+        },
+        "http_req_duration": {
+            "avg": 550.6808406666665,
+            "min": 41.116632,
+            "med": 203.320237,
+            "max": 8102.548569,
+            "p(90)": 754.2018066000006,
+            "p(95)": 1233.3989955999996
+        },
+        "vus_max": {
+            "min": 1,
+            "max": 1,
+            "value": 1
+        },
+        "iteration_duration": {
+            "avg": 16594.259304,
+            "min": 16594.259304,
+            "med": 16594.259304,
+            "max": 16594.259304,
+            "p(90)": 16594.259304,
+            "p(95)": 16594.259304
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 30,
+            "thresholds": {
+                "rate==0.0": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.06839336666666668,
+            "min": 0.018156,
+            "med": 0.066721,
+            "max": 0.136828,
+            "p(90)": 0.10652450000000001,
+            "p(95)": 0.11554119999999997
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 203.320237,
+            "max": 8102.548569,
+            "p(90)": 754.2018066000006,
+            "p(95)": 1233.3989955999996,
+            "avg": 550.6808406666665,
+            "min": 41.116632
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "max": 6.201611,
+            "p(90)": 0,
+            "p(95)": 3.3059641999999827,
+            "avg": 0.4070818333333333
+        },
+        "data_sent": {
+            "rate": 511.61910963941637,
+            "count": 8490
+        },
+        "checks": {
+            "passes": 39,
+            "fails": 0,
+            "thresholds": {
+                "rate==1.0": false
+            },
+            "value": 1
+        },
+        "http_reqs": {
+            "count": 30,
+            "rate": 1.8078413768177255
+        },
+        "http_req_waiting": {
+            "p(95)": 1233.2276994999997,
+            "avg": 547.0839252000001,
+            "min": 40.65657,
+            "med": 201.06656650000002,
+            "max": 8102.407054,
+            "p(90)": 753.9972841000007
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "group_duration": {
+            "p(90)": 4913.149092200003,
+            "p(95)": 7248.925444099994,
+            "avg": 2370.5885132857143,
+            "min": 270.518944,
+            "med": 1503.842528,
+            "max": 9584.701796
+        },
+        "data_received": {
+            "count": 462844,
+            "rate": 27891.61780706078
+        },
+        "http_req_receiving": {
+            "avg": 3.5285220999999996,
+            "min": 0.032665,
+            "med": 0.06392800000000001,
+            "max": 85.949998,
+            "p(90)": 1.1373923000000106,
+            "p(95)": 8.874745399999995
+        },
+        "http_req_blocked": {
+            "p(95)": 17.242929399999912,
+            "avg": 2.2753642666666662,
+            "min": 0.00028,
+            "med": 0.00037299999999999996,
+            "max": 36.898957,
+            "p(90)": 0.0006905
+        }
     }
 }
